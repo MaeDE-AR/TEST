@@ -1,174 +1,166 @@
-<!DOCTYPE html>
-<html lang="no">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Bildehjul Navigasjon</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+  /* Isolert container slik at resten av Webnode-siden din ikke påvirkes */
+  #wn-wheel-wrapper {
+    position: relative;
+    width: 100%;
+    height: 550px; /* Juster høyden på seksjonen her */
+    background-color: #0e0e0e; /* Endre eller fjern for gjennomsiktig bakgrunn */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+    font-family: inherit;
+    border-radius: 12px;
+  }
 
-    body {
-      background-color: #0e0e0e;
-      color: #ffffff;
-      font-family: system-ui, -apple-system, sans-serif;
-      height: 100vh;
-      overflow: hidden; /* Hindrer vanlig scrolling på siden */
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
+  #wn-wheel-wrapper * {
+    box-sizing: border-box;
+  }
 
-    /* 3D-scenen */
-    .wheel-container {
-      width: 100%;
-      height: 70vh;
-      perspective: 1200px; /* Gir 3D-dybde */
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+  .wn-wheel {
+    position: relative;
+    width: 200px;  /* Bredde på hvert bilde */
+    height: 280px; /* Høyde på hvert bilde */
+    transform-style: preserve-3d;
+  }
 
-    .wheel {
-      position: relative;
-      width: 220px;  /* Bredde på hvert kort */
-      height: 300px; /* Høyde på hvert kort */
-      transform-style: preserve-3d;
-    }
+  .wn-wheel-item {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #ffffff;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: border-color 0.3s ease;
+  }
 
-    /* Hvert enkelt bildekort (lenke) */
-    .wheel-item {
-      position: absolute;
-      inset: 0;
-      border-radius: 14px;
-      overflow: hidden;
-      text-decoration: none;
-      color: white;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      transition: border-color 0.3s ease;
-    }
+  .wn-wheel-item:hover {
+    border-color: #ffffff;
+  }
 
-    .wheel-item:hover {
-      border-color: #ffffff;
-    }
+  .wn-wheel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
 
-    .wheel-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.4s ease;
-    }
+  .wn-wheel-item:hover img {
+    transform: scale(1.06);
+  }
 
-    .wheel-item:hover img {
-      transform: scale(1.06);
-    }
+  .wn-wheel-item span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 14px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+    font-size: 14px;
+    font-weight: 500;
+  }
 
-    /* Valgfri tittel nederst på bildet */
-    .wheel-item span {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      padding: 16px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
-      font-size: 15px;
-      font-weight: 500;
-      letter-spacing: 0.3px;
-    }
+  .wn-hint {
+    position: absolute;
+    bottom: 16px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+  }
 
-    .hint {
-      position: absolute;
-      bottom: 24px;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.5);
+  /* Tilpasning for mobilskjermer */
+  @media (max-width: 600px) {
+    #wn-wheel-wrapper {
+      height: 420px;
     }
-  </style>
-</head>
-<body>
+    .wn-wheel {
+      width: 150px;
+      height: 210px;
+    }
+  }
+</style>
 
-  <div class="wheel-container">
-    <div class="wheel" id="wheel">
-      <!-- Bilde 1 -->
-      <a href="/side-1.html" class="wheel-item">
-        <img src="https://flic.kr/p/2jP6rY1" alt="Prosjekt 1">
-        <span>Prosjekt 01</span>
-      </a>
-      <!-- Bilde 2 -->
-      <a href="/side-2.html" class="wheel-item">
-        <img src="https://flic.kr/p/2kPg4Ur" alt="Prosjekt 2">
-        <span>Prosjekt 02</span>
-      </a>
-      <!-- Bilde 3 -->
-      <a href="/side-3.html" class="wheel-item">
-        <img src="https://flic.kr/p/2kDdUQP" alt="Prosjekt 3">
-        <span>Prosjekt 03</span>
-      </a>
-      <!-- Bilde 4 -->
-      <a href="/side-4.html" class="wheel-item">
-        <img src="https://flic.kr/p/2kHvcc2" alt="Prosjekt 4">
-        <span>Prosjekt 04</span>
-      </a>
-      <!-- Bilde 5 -->
-      <a href="/side-5.html" class="wheel-item">
-        <img src="https://www.flickr.com/photos/lmcpicture/50218557068/" alt="Prosjekt 5">
-        <span>Steam punk bot</span>
-      </a>
-      <!-- Bilde 6
-      <a href="/side-6.html" class="wheel-item">
-        <img src="https://picsum.photos" alt="Prosjekt 6">
-        <span>Prosjekt 06</span>
-      </a>
-      
-      <a href="/side-7.html" class="wheel-item">
-        <img src="https://picsum.photos" alt="Prosjekt 7">
-        <span>Prosjekt 07</span>
-      </a>
-      
-      <a href="/side-8.html" class="wheel-item">
-        <img src="https://picsum.photos" alt="Prosjekt 8">
-        <span>Prosjekt 08</span>
-      </a>
-      
-      <a href="/side-9.html" class="wheel-item">
-        <img src="https://picsum.photos" alt="Prosjekt 9">
-        <span>Prosjekt 09</span>
-      </a>
-      
-      <a href="/side-10.html" class="wheel-item">
-        <img src="https://picsum.photos" alt="Prosjekt 10">
-        <span>Prosjekt 10</span>
-      -->
-      </a>
-    </div>
+<div id="wn-wheel-wrapper">
+  <div class="wn-wheel" id="wn-wheel">
+    <!-- Bilde 1 -->
+    <a href="/at-rt/" class="wn-wheel-item">
+      <img src="https://b5c98936e9.clvaw-cdnwnd.com/e06b8ebd4c3077fb3d48e8da964db593/200000449-82d3482d36/at%20rt%20ff%20005.webp" alt="Prosjekt 1">
+      <span>Prosjekt 01</span>
+    </a>
+    <!-- Bilde 2 -->
+    <a href="/side-2/" class="wn-wheel-item">
+      <img src="https://picsum.photos" alt="Prosjekt 2">
+      <span>Prosjekt 02</span>
+    </a>
+    <!-- Bilde 3 -->
+    <a href="/side-3/" class="wn-wheel-item">
+      <img src="https://picsum.photos" alt="Prosjekt 3">
+      <span>Prosjekt 03</span>
+    </a>
+    <!-- Bilde 4 -->
+    <a href="/side-4/" class="wn-wheel-item">
+      <img src="https://picsum.photos" alt="Prosjekt 4">
+      <span>Prosjekt 04</span>
+    </a>
+    <!-- Bilde 5 -->
+    <a href="/side-5/" class="wn-wheel-item">
+      <img src="https://picsum.photos" alt="Prosjekt 5">
+      <span>Prosjekt 05</span>
+    </a>
+    <!-- Bilde 6 -->
+    <a href="/side-6/" class="wn-wheel-item">
+      <img src="https://picsum.photos" alt="Prosjekt 6">
+      <span>Prosjekt 06</span>
+    </a>
+    <!-- Bilde 7 -->
+    <a href="/side-7/" class="wn-wheel-item">
+      <img src="https://picsum.photos" alt="Prosjekt 7">
+      <span>Prosjekt 07</span>
+    </a>
+    <!-- Bilde 8 -->
+    <a href="/side-8/" class="wn-wheel-item">
+      <img src="https://picsum.photos" alt="Prosjekt 8">
+      <span>Prosjekt 08</span>
+    </a>
+    <!-- Bilde 9 -->
+    <a href="/side-9/" class="wn-wheel-item">
+      <img src="https://picsum.photos" alt="Prosjekt 9">
+      <span>Prosjekt 09</span>
+    </a>
+    <!-- Bilde 10 -->
+    <a href="/side-10/" class="wn-wheel-item">
+      <img src="https://picsum.photos" alt="Prosjekt 10">
+      <span>Prosjekt 10</span>
+    </a>
   </div>
+  <div class="wn-hint">Scroll eller sveip for å snurre • Klikk for å åpne</div>
+</div>
 
-  <div class="hint">Scroll for å snurre • Klikk for å åpne</div>
+<script>
+  (function() {
+    const wrapper = document.getElementById('wn-wheel-wrapper');
+    const wheel = document.getElementById('wn-wheel');
+    const items = wrapper.querySelectorAll('.wn-wheel-item');
 
-  <script>
-    const wheel = document.getElementById('wheel');
-    const items = document.querySelectorAll('.wheel-item');
-
-    // --- ENKLE INNSTILLINGER ---
-    const autoRotateSpeed = 0.15; // Hastighet på automatisk rotasjon (sett til 0 for å slå av)
-    const scrollSensitivity = 0.08; // Hvor raskt hjulet reagerer på scrolling
-    const gap = 30; // Mellomrom (i piksler) mellom bildene
-    // ---------------------------
+    // --- INNSTILLINGER ---
+    const autoRotateSpeed = 0.15; // Fart på automatisk rotasjon
+    const scrollSensitivity = 0.08; // Fart ved scrolling
+    const gap = 25; // Mellomrom mellom kortene i piksler
+    // --------------------
 
     let currentAngle = 0;
     let targetAngle = 0;
     let isHovered = false;
 
-    // Regner ut riktig sirkel-radius basert på antall bilder
     function setupWheel() {
       const total = items.length;
+      if (total === 0) return;
       const itemWidth = items[0].offsetWidth;
-      // Matematisk formel for radius i en regulær mangekant
       const radius = Math.round((itemWidth + gap) / (2 * Math.tan(Math.PI / total)));
 
       items.forEach((item, index) => {
@@ -177,51 +169,44 @@
       });
     }
 
-    // Pause rotasjon når musen er over hjulet
+    // Pause ved hover
     wheel.addEventListener('mouseenter', () => isHovered = true);
     wheel.addEventListener('mouseleave', () => isHovered = false);
 
-    // Roter med musehjul / styreflate
+    // Roter når man scroller på nettsiden
     window.addEventListener('wheel', (e) => {
       targetAngle -= e.deltaY * scrollSensitivity;
     }, { passive: true });
 
-    // Støtte for sveiping på mobil/nettbrett
+    // Sveiping på mobil inne i seksjonen
     let touchStartX = 0;
-    window.addEventListener('touchstart', (e) => {
+    wrapper.addEventListener('touchstart', (e) => {
       touchStartX = e.touches[0].clientX;
       isHovered = true;
     }, { passive: true });
 
-    window.addEventListener('touchmove', (e) => {
+    wrapper.addEventListener('touchmove', (e) => {
       const touchX = e.touches[0].clientX;
       const deltaX = touchX - touchStartX;
       targetAngle += deltaX * 0.4;
       touchStartX = touchX;
     }, { passive: true });
 
-    window.addEventListener('touchend', () => {
+    wrapper.addEventListener('touchend', () => {
       isHovered = false;
     });
 
-    // Animasjonsløkke (kjører 60+ ganger i sekundet)
     function animate() {
       if (!isHovered) {
         targetAngle -= autoRotateSpeed;
       }
-
-      // Myk overgang (easing) mot målvinkelen
       currentAngle += (targetAngle - currentAngle) * 0.08;
       wheel.style.transform = `rotateY(${currentAngle}deg)`;
-
       requestAnimationFrame(animate);
     }
 
-    // Start opp og oppdater ved endring av vindusstørrelse
     setupWheel();
     window.addEventListener('resize', setupWheel);
     animate();
-  </script>
-
-</body>
-</html>
+  })();
+</script>
