@@ -169,14 +169,15 @@
       });
     }
 
-    // Pause ved hover
-    wheel.addEventListener('mouseenter', () => isHovered = true);
-    wheel.addEventListener('mouseleave', () => isHovered = false);
+    // Pause automatisk rotasjon når musen er inne i seksjonen
+    wrapper.addEventListener('mouseenter', () => isHovered = true);
+    wrapper.addEventListener('mouseleave', () => isHovered = false);
 
-    // Roter når man scroller på nettsiden
-    window.addEventListener('wheel', (e) => {
+    // Roter KUN når musepekeren er over selve seksjonen
+    wrapper.addEventListener('wheel', (e) => {
+      e.preventDefault();
       targetAngle -= e.deltaY * scrollSensitivity;
-    }, { passive: true });
+    }, { passive: false });
 
     // Sveiping på mobil inne i seksjonen
     let touchStartX = 0;
