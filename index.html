@@ -1,26 +1,226 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bildesporing AR</title>
-    <!-- Fullstendige og fungerende lenker til AR-motoren -->
-    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-    <style>
-        body { margin: 0; overflow: hidden; }
-        .a-enter-vr { display: none; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Bildehjul Navigasjon</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0e0e0e;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      height: 100vh;
+      overflow: hidden; /* Hindrer vanlig scrolling på siden */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 3D-scenen */
+    .wheel-container {
+      width: 100%;
+      height: 70vh;
+      perspective: 1200px; /* Gir 3D-dybde */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel {
+      position: relative;
+      width: 220px;  /* Bredde på hvert kort */
+      height: 300px; /* Høyde på hvert kort */
+      transform-style: preserve-3d;
+    }
+
+    /* Hvert enkelt bildekort (lenke) */
+    .wheel-item {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: white;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: border-color 0.3s ease;
+    }
+
+    .wheel-item:hover {
+      border-color: #ffffff;
+    }
+
+    .wheel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .wheel-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* Valgfri tittel nederst på bildet */
+    .wheel-item span {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 16px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 24px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+  </style>
 </head>
 <body>
-    <!-- Starter scenen og leter etter targets.mind-filen din -->
-    <a-scene mindar-image="imageTargetSrc: targets.mind; uiLoading: yes; uiScanning: yes;" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
-      <a-assets>
-        <a-asset-item id="avatarModel" src="cube.glb"></a-asset-item>
-      </a-assets>
-      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
-      <!-- Plasserer modellen din oppå det første bildet den kjenner igjen -->    
-        <a-gltf-model rotation="0 0 0" position="0 0 0" scale="0.05 0.05 0.05" src="#avatarModel"></a-gltf-model>
-    </a-scene>
+
+  <div class="wheel-container">
+    <div class="wheel" id="wheel">
+      <!-- Bilde 1 -->
+      <a href="/side-1.html" class="wheel-item">
+        <img src="https://picsum.photos" alt="Prosjekt 1">
+        <span>Prosjekt 01</span>
+      </a>
+      <!-- Bilde 2 -->
+      <a href="/side-2.html" class="wheel-item">
+        <img src="https://picsum.photos" alt="Prosjekt 2">
+        <span>Prosjekt 02</span>
+      </a>
+      <!-- Bilde 3 -->
+      <a href="/side-3.html" class="wheel-item">
+        <img src="https://picsum.photos" alt="Prosjekt 3">
+        <span>Prosjekt 03</span>
+      </a>
+      <!-- Bilde 4 -->
+      <a href="/side-4.html" class="wheel-item">
+        <img src="https://picsum.photos" alt="Prosjekt 4">
+        <span>Prosjekt 04</span>
+      </a>
+      <!-- Bilde 5 -->
+      <a href="/side-5.html" class="wheel-item">
+        <img src="https://picsum.photos" alt="Prosjekt 5">
+        <span>Prosjekt 05</span>
+      </a>
+      <!-- Bilde 6 -->
+      <a href="/side-6.html" class="wheel-item">
+        <img src="https://picsum.photos" alt="Prosjekt 6">
+        <span>Prosjekt 06</span>
+      </a>
+      <!-- Bilde 7 -->
+      <a href="/side-7.html" class="wheel-item">
+        <img src="https://picsum.photos" alt="Prosjekt 7">
+        <span>Prosjekt 07</span>
+      </a>
+      <!-- Bilde 8 -->
+      <a href="/side-8.html" class="wheel-item">
+        <img src="https://picsum.photos" alt="Prosjekt 8">
+        <span>Prosjekt 08</span>
+      </a>
+      <!-- Bilde 9 -->
+      <a href="/side-9.html" class="wheel-item">
+        <img src="https://picsum.photos" alt="Prosjekt 9">
+        <span>Prosjekt 09</span>
+      </a>
+      <!-- Bilde 10 -->
+      <a href="/side-10.html" class="wheel-item">
+        <img src="https://picsum.photos" alt="Prosjekt 10">
+        <span>Prosjekt 10</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hint">Scroll for å snurre • Klikk for å åpne</div>
+
+  <script>
+    const wheel = document.getElementById('wheel');
+    const items = document.querySelectorAll('.wheel-item');
+
+    // --- ENKLE INNSTILLINGER ---
+    const autoRotateSpeed = 0.15; // Hastighet på automatisk rotasjon (sett til 0 for å slå av)
+    const scrollSensitivity = 0.08; // Hvor raskt hjulet reagerer på scrolling
+    const gap = 30; // Mellomrom (i piksler) mellom bildene
+    // ---------------------------
+
+    let currentAngle = 0;
+    let targetAngle = 0;
+    let isHovered = false;
+
+    // Regner ut riktig sirkel-radius basert på antall bilder
+    function setupWheel() {
+      const total = items.length;
+      const itemWidth = items[0].offsetWidth;
+      // Matematisk formel for radius i en regulær mangekant
+      const radius = Math.round((itemWidth + gap) / (2 * Math.tan(Math.PI / total)));
+
+      items.forEach((item, index) => {
+        const angle = (360 / total) * index;
+        item.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+      });
+    }
+
+    // Pause rotasjon når musen er over hjulet
+    wheel.addEventListener('mouseenter', () => isHovered = true);
+    wheel.addEventListener('mouseleave', () => isHovered = false);
+
+    // Roter med musehjul / styreflate
+    window.addEventListener('wheel', (e) => {
+      targetAngle -= e.deltaY * scrollSensitivity;
+    }, { passive: true });
+
+    // Støtte for sveiping på mobil/nettbrett
+    let touchStartX = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      isHovered = true;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      const touchX = e.touches[0].clientX;
+      const deltaX = touchX - touchStartX;
+      targetAngle += deltaX * 0.4;
+      touchStartX = touchX;
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      isHovered = false;
+    });
+
+    // Animasjonsløkke (kjører 60+ ganger i sekundet)
+    function animate() {
+      if (!isHovered) {
+        targetAngle -= autoRotateSpeed;
+      }
+
+      // Myk overgang (easing) mot målvinkelen
+      currentAngle += (targetAngle - currentAngle) * 0.08;
+      wheel.style.transform = `rotateY(${currentAngle}deg)`;
+
+      requestAnimationFrame(animate);
+    }
+
+    // Start opp og oppdater ved endring av vindusstørrelse
+    setupWheel();
+    window.addEventListener('resize', setupWheel);
+    animate();
+  </script>
+
 </body>
 </html>
